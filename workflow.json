@@ -15,18 +15,11 @@
         -112
       ],
       "id": "660ac5eb-a90b-4db0-a7fd-f687a62d8844",
-      "name": "Trigger",
-      "webhookId": "3370b4f8-0dcb-40fd-9ef0-e2e11f7949e3",
-      "credentials": {
-        "telegramApi": {
-          "id": "I7qHlYkkX9AhrSml",
-          "name": "account_1"
-        }
-      }
+      "name": "Trigger"
     },
     {
       "parameters": {
-        "jsCode": "const text = $node[\"Trigger\"].json[\"message\"][\"text\"].trim();\nconst entries = text.split(/[,\\\\n]/);\nconst results = [];\n\nfor (let entry of entries) {\n  entry = entry.trim();\n\n  // Match pattern: Description + amount + optional tk + quantity\n  const match = entry.match(/^(.*?)\\s*(\\d+(?:\\.\\d+)?)\\s*(?:tk|৳)?\\s*(.*)$/i);\n\n  if (!match) continue;\n\n  const description = match[1].trim();\n  const amount = parseFloat(match[2]);\n  const quantity = match[3].trim();\n\n  results.push({\n    json: {\n      description: description || \"No Description\",\n      amount,\n      quantity: quantity || \"Not specified\",\n      date: new Date().toLocaleDateString(\"en-GB\"),\n      month: new Date().toLocaleString('default', { month: 'long', year: 'numeric' }),\n    }\n  });\n}\n\nreturn results;"
+        "jsCode": "const text = $node[\"Trigger\"].json[\"message\"][\"text\"].trim();\nconst entries = text.split(/[,\\n]/);\nconst results = [];\n\nfor (let entry of entries) {\n  entry = entry.trim();\n\n  // Match pattern: Description + amount + optional tk + quantity\n  const match = entry.match(/^(.*?)\\s*(\\d+(?:\\.\\d+)?)\\s*(?:tk|৳)?\\s*(.*)$/i);\n\n  if (!match) continue;\n\n  const description = match[1].trim();\n  const amount = parseFloat(match[2]);\n  const quantity = match[3].trim();\n\n  results.push({\n    json: {\n      description: description || \"No Description\",\n      amount,\n      quantity: quantity || \"Not specified\",\n      date: new Date().toLocaleDateString(\"en-GB\"),\n      month: new Date().toLocaleString('default', { month: 'long', year: 'numeric' }),\n    }\n  });\n}\n\nreturn results;"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -56,17 +49,17 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "1T3_zu2vZHr0HCQG4oQTm0Hw8K3kEf_VDYNA8I8exjoI",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "Pocket_Bot",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T3_zu2vZHr0HCQG4oQTm0Hw8K3kEf_VDYNA8I8exjoI/edit?usp=drivesdk"
+          "cachedResultUrl": ""
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T3_zu2vZHr0HCQG4oQTm0Hw8K3kEf_VDYNA8I8exjoI/edit#gid=0"
+          "cachedResultUrl": ""
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -127,29 +120,23 @@
         -208
       ],
       "id": "fdb6affc-61b5-4d62-87e7-9452a1ec0ceb",
-      "name": "Append row",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "jqVCL7bCq9hbr0Px",
-          "name": "Google Sheets account 363"
-        }
-      }
+      "name": "Append row"
     },
     {
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "1T3_zu2vZHr0HCQG4oQTm0Hw8K3kEf_VDYNA8I8exjoI",
+          "value": "YOUR_GOOGLE_SHEET_ID",
           "mode": "list",
           "cachedResultName": "Pocket_Bot",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T3_zu2vZHr0HCQG4oQTm0Hw8K3kEf_VDYNA8I8exjoI/edit?usp=drivesdk"
+          "cachedResultUrl": ""
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T3_zu2vZHr0HCQG4oQTm0Hw8K3kEf_VDYNA8I8exjoI/edit#gid=0"
+          "cachedResultUrl": ""
         },
         "options": {}
       },
@@ -160,17 +147,11 @@
         -16
       ],
       "id": "b31ecea6-7757-49d3-8f98-ff52bb2f3d9e",
-      "name": "Get row",
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "jqVCL7bCq9hbr0Px",
-          "name": "Google Sheets account 363"
-        }
-      }
+      "name": "Get row"
     },
     {
       "parameters": {
-        "chatId": "7486204112",
+        "chatId": "={{ $('Trigger').first().json.message.chat.id }}",
         "text": "=<b>📊 POCKETBOT | EXPENSE SUMMARY</b>\n━━━━━━━━━━━━━━━━━━\n🗓️ <b>তারিখ:</b> <code>{{ $json.month }}</code>\n💰 <b>মোট ব্যয়:</b> <code>{{ $json.total }} BDT</code>\n━━━━━━━━━━━━━━━━━━\n✨ <i>আপনার খরচের হিসাব সফলভাবে আপডেট হয়েছে।</i>\n✅ <b>Status:</b> <code>Success</code>",
         "additionalFields": {
           "appendAttribution": false,
@@ -184,17 +165,9 @@
         -16
       ],
       "id": "de6bbf6b-df11-4eae-b4f5-1e036f680686",
-      "name": "Send mge",
-      "webhookId": "eaf15900-db5c-4ff1-b547-bb08df099939",
-      "credentials": {
-        "telegramApi": {
-          "id": "I7qHlYkkX9AhrSml",
-          "name": "account_1"
-        }
-      }
+      "name": "Send mge"
     }
   ],
-  "pinData": {},
   "connections": {
     "Trigger": {
       "main": [
@@ -250,12 +223,5 @@
   "settings": {
     "executionOrder": "v1",
     "availableInMCP": false
-  },
-  "versionId": "34d90d2f-e182-4fda-9037-94327b780849",
-  "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
-  },
-  "id": "wg0uoorj3OzIOW0n",
-  "tags": []
+  }
 }
